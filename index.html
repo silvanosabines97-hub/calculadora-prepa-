@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Inteligente - 4to Semestre</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121212;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            padding: 30px 10px;
+            margin: 0;
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: #1e1e1e;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+        h1 {
+            text-align: center;
+            color: #00adb5;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #888;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+        .tabs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+            overflow-x: auto;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #888;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+        .tab-btn.active {
+            color: #00adb5;
+            border-bottom: 3px solid #00adb5;
+        }
+        .seccion {
+            display: none;
+        }
+        .seccion.active {
+            display: block;
+        }
+        .bloque-formula {
+            background: #252525;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #00adb5;
+        }
+        h3 {
+            margin-top: 0;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+        .inputs-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-top: 10px;
+        }
+        label {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+        input {
+            width: 70px;
+            background: #333;
+            border: 1px solid #444;
+            color: white;
+            padding: 6px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        input:focus {
+            border-color: #00adb5;
+            outline: none;
+        }
+        button {
+            background: #00adb5;
+            color: white;
+            border: none;
+            padding: 7px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #008c9e;
+        }
+        .res {
+            margin-top: 12px;
+            font-weight: bold;
+            color: #00ffcc;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora Pro de 4to Semestre</h1>
+    <p class="subtitle">Geometría Analítica, Trigonometría y Cálculo</p>
+
+    <!-- Pestañas de Navegación -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="cambiarPestaña(event, 'recta')">La Recta</button>
+        <button class="tab-btn" onclick="cambiarPestaña(event, 'conicas')">Cónicas</button>
+        <button class="tab-btn" onclick="cambiarPestaña(event, 'trigo')">Trigonometría</button>
+        <button class="tab-btn" onclick="cambiarPestaña(event, 'calculo')">Límites y Derivadas</button>
+    </div>
+
+    <!-- SECCIÓN: LA RECTA -->
+    <div id="recta" class="seccion active">
+        <div class="bloque-formula">
+            <h3>1. Distancia entre dos puntos d = √((x₂-x₁)² + (y₂-y₁)²)</h3>
+            <div class="inputs-group">
+                <label>P1(</label><input type="number" id="d_x1" placeholder="x1"><label>,</label><input type="number" id="d_y1" placeholder="y1"><label>)</label>
+                <label>P2(</label><input type="number" id="d_x2" placeholder="x2"><label>,</label><input type="number" id="d_y2" placeholder="y2"><label>)</label>
+                <button onclick="calcDistancia()">Calcular</button>
+            </div>
+            <div class="res" id="res_distancia">Resultado: </div>
+        </div>
+
+        <div class="bloque-formula">
+            <h3>2. Pendiente de la recta (m) y Ángulo (θ)</h3>
+            <div class="inputs-group">
+                <label>P1(</label><input type="number" id="p_x1" placeholder="x1"><label>,</label><input type="number" id="p_y1" placeholder="y1"><label>)</label>
+                <label>P2(</label><input type="number" id="p_x2" placeholder="x2"><label>,</label><input type="number" id="p_y2" placeholder="y2"><label>)</label>
+                <button onclick="calcPendiente()">Calcular</button>
+            </div>
+            <div class="res" id="res_pendiente">Resultado: </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: CÓNICAS -->
+    <div id="conicas" class="seccion">
+        <div class="bloque-formula">
+            <h3>1. Ecuación de la Circunferencia (Radio dado, Centro 0,0)</h3>
+            <div class="inputs-group">
+                <label>Radio (r):</label> <input type="number" id="c_r" placeholder="r">
+                <button onclick="calcCircunferencia()">Calcular Ecuación</button>
+            </div>
+            <div class="res" id="res_circ">Resultado: </div>
+        </div>
+
+        <div class="bloque-formula">
+            <h3>2. Parábola Horizontal (y² = 4px)</h3>
+            <div class="inputs-group">
+                <label>Parámetro (p):</label> <input type="number" id="par_p" placeholder="p">
+                <button onclick="calcParabola()">Calcular Foco y Directriz</button>
+            </div>
+            <div class="res" id="res_parabola">Resultado: </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: TRIGONOMETRÍA -->
+    <div id="trigo" class="seccion">
+        <div class="bloque-formula">
+            <h3>1. Teorema de Pitágoras (Buscar Hipotenusa 'c')</h3>
+            <div class="inputs-group">
+                <label>Cateto a:</label> <input type="number" id="pit_a">
+                <label>Cateto b:</label> <input type="number" id="pit_b">
+                <button onclick="calcPitagoras()">Calcular c</button>
+            </div>
+            <div class="res" id="res_pitagoras">Resultado: </div>
+        </div>
+
+        <div class="bloque-formula">
+            <h3>2. Ley de Senos (Encontrar lado 'a')</h3>
+            <p style="font-size:0.8rem; color:#aaa; margin:5px 0;">Fórmula: a / sen(A) = b / sen(B)</p>
+            <div class="inputs-group">
+                <label>Lado b:</label> <input type="number" id="sen_b">
+                <label>Ángulo A (°):</label> <input type="number" id="sen_A">
+                <label>Ángulo B (°):</label> <input type="number" id="sen_B_ang">
+                <button onclick="calcSenos()">Calcular a</button>
+            </div>
+            <div class="res" id="res_senos">Resultado: </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: CÁLCULO -->
+    <div id="calculo" class="seccion">
+        <div class="bloque-formula">
+            <h3>1. Derivada de una potencia f(x) = cxⁿ</h3>
+            <p style="font-size:0.8rem; color:#aaa; margin:5px 0;">Fórmula: f'(x) = c · n · xⁿ⁻¹</p>
+            <div class="inputs-group">
+                <label>Coeficiente (c):</label> <input type="number" id="der_c" value="1">
+                <label>Exponente (n):</label> <input type="number" id="der_n" value="1">
+                <button onclick="calcDerivada()">Derivar</button>
+            </div>
+            <div class="res" id="res_derivada">Resultado: </div>
+        </div>
+        
+        <div class="bloque-formula">
+            <h3>2. Límite de polinomio simple (ax² + bx) cuando x → k</h3>
+            <div class="inputs-group">
+                <label>a:</label> <input type="number" id="lim_a" value="1">
+                <label>b:</label> <input type="number" id="lim_b" value="1">
+                <label>x tiende a (k):</label> <input type="number" id="lim_k">
+                <button onclick="calcLimite()">Evaluar Límite</button>
+            </div>
+            <div class="res" id="res_limite">Resultado: </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Lógica corregida para cambiar de pestañas
+    function cambiarPestaña(evento, idSeccion) {
+        // Ocultar todas las secciones
+        var secciones = document.querySelectorAll('.seccion');
+        for (var i = 0; i < secciones.length; i++) {
+            secciones[i].classList.remove('active');
+        }
+        
+        // Quitar el estado activo a todos los botones
+        var botones = document.querySelectorAll('.tab-btn');
+        for (var j = 0; j < botones.length; j++) {
+            botones[j].classList.remove('active');
+        }
+        
+        // Mostrar la sección seleccionada y activar el botón
+        document.getElementById(idSeccion).classList.add('active');
+        evento.currentTarget.classList.add('active');
+    }
+
+    // --- CÁLCULOS DE LA RECTA ---
+    function calcDistancia() {
+        var x1 = parseFloat(document.getElementById('d_x1').value);
+        var y1 = parseFloat(document.getElementById('d_y1').value);
+        var x2 = parseFloat(document.getElementById('d_x2').value);
+        var y2 = parseFloat(document.getElementById('d_y2').value);
+        
+        if(isNaN(x1)||isNaN(y1)||isNaN(x2)||isNaN(y2)) {
+            alert("Por favor llena todos los campos de esta fórmula.");
+            return;
+        }
+        var dist = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+        document.getElementById('res_distancia').innerText = "Distancia: " + dist.toFixed(4) + " u";
+    }
+
+    function calcPendiente() {
+        var x1 = parseFloat(document.getElementById('p_x1').value);
+        var y1 = parseFloat(document.getElementById('p_y1').value);
+        var x2 = parseFloat(document.getElementById('p_x2').value);
+        var y2 = parseFloat(document.getElementById('p_y2').value);
+        
+        if(isNaN(x1)||isNaN(y1)||isNaN(x2)||isNaN(y2)) {
+            alert("Por favor llena todos los campos de esta fórmula.");
+            return;
+        }
+        if(x2 - x1 === 0) {
+            document.getElementById('res_pendiente').innerText = "Pendiente: Indefinida (Línea Vertical) | Ángulo: 90°";
+            return;
+        }
+        var m = (y2 - y1) / (x2 - x1);
+        var anguloRad = Math.atan(m);
+        var anguloDeg = anguloRad * (180 / Math.PI);
+        if(anguloDeg < 0) anguloDeg += 180;
+        
+        document.getElementById('res_pendiente').innerText = "Pendiente (m) = " + m.toFixed(4) + " | Ángulo (θ) = " + anguloDeg.toFixed(2) + "°";
+    }
+
+    // --- CÁLCULOS DE CÓNICAS ---
+    function calcCircunferencia() {
+        var r = parseFloat(document.getElementById('c_r').value);
+        if(isNaN(r) || r <= 0) {
+            alert("Por favor introduce un radio válido mayor a 0.");
+            return;
+        }
+        document.getElementById('res_circ').innerText = "Ecuación Ordinaria: x² + y² = " + Math.pow(r, 2);
+    }
+
+    function calcParabola() {
+        var p = parseFloat(document.getElementById('par_p').value);
+        if(isNaN(p)) {
+            alert("Por favor introduce el parámetro p.");
+            return;
+        }
+        document.getElementById('res_parabola').innerText = "Ecuación: y² = " + (4*p) + "x | Foco: F(" + p + ", 0) | Directriz: x = " + (-p);
+    }
+
+    // --- CÁLCULOS DE TRIGONOMETRÍA ---
+    function calcPitagoras() {
+        var a = parseFloat(document.getElementById('pit_a').value);
+        var b = parseFloat(document.getElementById('pit_b').value);
+        if(isNaN(a) || isNaN(b)) {
+            alert("Por favor llena ambos catetos.");
+            return;
+        }
+        var c = Math.sqrt(Math.pow(a,2) + Math.pow(b,2));
+        document.getElementById('res_pitagoras').innerText = "Hipotenusa (c) = " + c.toFixed(4);
+    }
+
+    function calcSenos() {
+        var b = parseFloat(document.getElementById('sen_b').value);
+        var A = parseFloat(document.getElementById('sen_A').value);
+        var B = parseFloat(document.getElementById('sen_B_ang').value);
+        if(isNaN(b) || isNaN(A) || isNaN(B)) {
+            alert("Por favor llena todos los campos necesarios.");
+            return;
+        }
+        
+        var radA = A * (Math.PI / 180);
+        var radB = B * (Math.PI / 180);
+        
+        var a = (b * Math.sin(radA)) / Math.sin(radB);
+        document.getElementById('res_senos').innerText = "Lado a = " + a.toFixed(4);
+    }
+
+    // --- CÁLCULOS DE CÁLCULO ---
+    function calcDerivada() {
+        var c = parseFloat(document.getElementById('der_c').value);
+        var n = parseFloat(document.getElementById('der_n').value);
+        if(isNaN(c) || isNaN(n)) {
+            alert("Por favor introduce coeficiente y exponente.");
+            return;
+        }
+        
+        var nuevoCoef = c * n;
+        var nuevoExp = n - 1;
+        
+        var respuesta = "f'(x) = " + nuevoCoef;
+        if(nuevoExp === 1) respuesta += "x";
+        else if(nuevoExp !== 0) respuesta += "x^" + nuevoExp;
+        
+        document.getElementById('res_derivada').innerText = respuesta;
+    }
+
+    function calcLimite() {
+        var a = parseFloat(document.getElementById('lim_a').value);
+        var b = parseFloat(document.getElementById('lim_b').value);
+        var k = parseFloat(document.getElementById('lim_k').value);
+        if(isNaN(a) || isNaN(b) || isNaN(k)) {
+            alert("Por favor llena todos los campos para evaluar el límite.");
+            return;
+        }
+        
+        var resultado = (a * Math.pow(k, 2)) + (b * k);
+        document.getElementById('res_limite').innerText = "El límite cuando x→" + k + " es = " + resultado;
+    }
+</script>
+
+</body>
+</html>
